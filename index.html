@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>San Francisco Rental Market Trends</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+</head>
+
+
+<body>
+
+
+<h1>
+  San Francisco Rental Market Trends
+</h1>
+
+
+
+<div id="story">
+
+  <p id="narrative"></p>
+
+</div>
+
+
+
+
+<div id="chart"></div>
+
+
+
+
+
+<!-- ===============================
+     SCENE 3 CONTROLS
+     =============================== -->
+
+<div id="scene3Controls" style="display:none;">
+
+  <label>
+    Select Location:
+  </label>
+
+  <select id="locationSelect">
+
+  </select>
+
+
+  <br><br>
+
+
+  <label>
+    Select Year:
+  </label>
+
+
+  <input 
+      type="range"
+      id="yearSlider"
+      min="2000"
+      max="2018"
+      value="2005"
+      step="1"
+  >
+
+
+  <span id="yearLabel">
+    2005
+  </span>
+
+
+</div>
+
+
+
+
+
+
+<div id="controls">
+
+
+  <button id="prev" disabled>
+    Previous
+  </button>
+
+
+
+  <button id="next">
+    Next
+  </button>
+
+
+</div>
+
+
+
+
+
+<script src="script.js"></script>
+
+
+
+
+<script>
+
+
+let scene = 1;
+
+
+const nextButton =
+document.getElementById("next");
+
+
+const prevButton =
+document.getElementById("prev");
+
+
+const narrative =
+document.getElementById("narrative");
+
+
+
+
+
+// ===============================
+// INITIAL SCENE
+// ===============================
+
+
+drawScene1();
+
+
+document.getElementById("scene3Controls").style.display = "none";
+
+
+
+narrative.textContent =
+
+"Average rental prices act as a lagging indicator of improving and deteriorating economic conditions. Rent tends to adjust after broader economic changes occur, reflecting shifts in employment, housing demand, and market confidence.";
+
+
+
+
+
+
+
+
+// ===============================
+// NEXT BUTTON
+// ===============================
+
+
+nextButton.addEventListener(
+"click",
+function(){
+
+
+
+  if(scene === 1){
+
+
+    scene = 2;
+
+
+    drawScene2();
+
+
+
+    narrative.textContent =
+
+    "Neighborhoods that are more popular among working professionals experience greater rent volatility. Areas such as Pacific Heights, Financial District, and SOMA show the largest increases during strong economic periods and the greatest declines when economic conditions weaken.";
+
+
+
+    prevButton.disabled = false;
+
+
+
+  }
+
+
+
+  else if(scene === 2){
+
+
+
+    scene = 3;
+
+
+    drawScene3();
+
+
+    // SHOW SCENE 3 CONTROLS
+
+    document.getElementById("scene3Controls").style.display = "block";
+
+
+
+    narrative.textContent =
+
+    "This interactive view allows users to select a neighborhood and choose a year to examine historical rent changes. The solid line shows observed rental prices before the selected year, while the dashed line estimates future rent trends based on historical patterns until 2018. Shows that the rental market deviates from expectation when external economic factors influence it";
+
+
+
+    nextButton.disabled = true;
+
+
+
+  }
+
+
+
+});
+
+
+
+
+
+
+
+
+
+// ===============================
+// PREVIOUS BUTTON
+// ===============================
+
+
+prevButton.addEventListener(
+"click",
+function(){
+
+
+
+  if(scene === 3){
+
+
+    scene = 2;
+
+
+    drawScene2();
+
+
+    // HIDE SCENE 3 CONTROLS
+
+    document.getElementById("scene3Controls").style.display = "none";
+
+
+
+    narrative.textContent =
+
+    "Neighborhoods that are more popular among working professionals experience greater rent volatility. Areas such as Pacific Heights, Financial District, and SOMA show the largest increases during strong economic periods and the greatest declines when economic conditions weaken.";
+
+
+
+    nextButton.disabled = false;
+
+
+
+  }
+
+
+
+  else if(scene === 2){
+
+
+
+    scene = 1;
+
+
+    drawScene1();
+
+
+    // HIDE SCENE 3 CONTROLS
+
+    document.getElementById("scene3Controls").style.display = "none";
+
+
+
+    narrative.textContent =
+
+    "Average rental prices act as a lagging indicator of improving and deteriorating economic conditions. Rent tends to adjust after broader economic changes occur, reflecting shifts in employment, housing demand, and market confidence.";
+
+
+
+    prevButton.disabled = true;
+
+
+
+  }
+
+
+
+});
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
